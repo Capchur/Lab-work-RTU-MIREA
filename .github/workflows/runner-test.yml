@@ -1,0 +1,21 @@
+
+name: Runner Test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  test-runner:
+    runs-on: [self-hosted, windows, x64]
+
+    steps:
+      - name: Show Windows version
+        run: systeminfo
+
+      - name: Show Git version
+        run: git --version
+
+      - name: Show Python version
+        run: python --version
